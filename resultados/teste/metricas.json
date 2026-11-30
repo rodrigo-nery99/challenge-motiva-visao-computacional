@@ -1,0 +1,274 @@
+{
+  "conjunto": "teste",
+  "n": 338,
+  "limiar_global": 0.55,
+  "modelos": {
+    "detector": "YOLO11s",
+    "open_vocab": null,
+    "classificador_cena": "CLIP-ViT-B32-DataComp",
+    "verificador": null
+  },
+  "variantes": {
+    "PoC Sprint 1 (YOLO11 + regras)": {
+      "n": 338,
+      "positivos": 232,
+      "negativos": 106,
+      "tp": 67,
+      "fp": 28,
+      "fn": 165,
+      "tn": 78,
+      "acuracia": 0.4289940828402367,
+      "precisao": 0.7052631578947368,
+      "recall": 0.28879310344827586,
+      "especificidade": 0.7358490566037735,
+      "f1": 0.40978593272171254,
+      "acuracia_balanceada": 0.5123210800260247
+    },
+    "Só detector (regras novas)": {
+      "n": 338,
+      "positivos": 232,
+      "negativos": 106,
+      "tp": 1,
+      "fp": 0,
+      "fn": 231,
+      "tn": 106,
+      "acuracia": 0.3165680473372781,
+      "precisao": 1.0,
+      "recall": 0.004310344827586207,
+      "especificidade": 1.0,
+      "f1": 0.008583690987124462,
+      "acuracia_balanceada": 0.5021551724137931
+    },
+    "Só cena (CLIP)": {
+      "n": 338,
+      "positivos": 232,
+      "negativos": 106,
+      "tp": 219,
+      "fp": 83,
+      "fn": 13,
+      "tn": 23,
+      "acuracia": 0.7159763313609467,
+      "precisao": 0.7251655629139073,
+      "recall": 0.9439655172413793,
+      "especificidade": 0.2169811320754717,
+      "f1": 0.8202247191011237,
+      "acuracia_balanceada": 0.5804733246584255
+    },
+    "Fusão (protótipo)": {
+      "n": 338,
+      "positivos": 232,
+      "negativos": 106,
+      "tp": 209,
+      "fp": 73,
+      "fn": 23,
+      "tn": 33,
+      "acuracia": 0.7159763313609467,
+      "precisao": 0.7411347517730497,
+      "recall": 0.9008620689655172,
+      "especificidade": 0.3113207547169811,
+      "f1": 0.8132295719844358,
+      "acuracia_balanceada": 0.6060914118412492
+    }
+  },
+  "geral": {
+    "n": 338,
+    "positivos": 232,
+    "negativos": 106,
+    "tp": 209,
+    "fp": 73,
+    "fn": 23,
+    "tn": 33,
+    "acuracia": 0.7159763313609467,
+    "precisao": 0.7411347517730497,
+    "recall": 0.9008620689655172,
+    "especificidade": 0.3113207547169811,
+    "f1": 0.8132295719844358,
+    "acuracia_balanceada": 0.6060914118412492
+  },
+  "por_fonte": {
+    "CCTV_Accident": {
+      "n": 100,
+      "positivos": 47,
+      "negativos": 53,
+      "tp": 34,
+      "fp": 32,
+      "fn": 13,
+      "tn": 21,
+      "acuracia": 0.55,
+      "precisao": 0.5151515151515151,
+      "recall": 0.723404255319149,
+      "especificidade": 0.39622641509433965,
+      "f1": 0.6017699115044248,
+      "acuracia_balanceada": 0.5598153352067443
+    },
+    "RAD": {
+      "n": 138,
+      "positivos": 138,
+      "negativos": 0,
+      "tp": 128,
+      "fp": 0,
+      "fn": 10,
+      "tn": 0,
+      "acuracia": 0.927536231884058,
+      "precisao": 1.0,
+      "recall": 0.927536231884058,
+      "especificidade": NaN,
+      "f1": 0.9624060150375939,
+      "acuracia_balanceada": NaN
+    },
+    "RS386_DNIT": {
+      "n": 82,
+      "positivos": 40,
+      "negativos": 42,
+      "tp": 40,
+      "fp": 41,
+      "fn": 0,
+      "tn": 1,
+      "acuracia": 0.5,
+      "precisao": 0.49382716049382713,
+      "recall": 1.0,
+      "especificidade": 0.023809523809523808,
+      "f1": 0.6611570247933884,
+      "acuracia_balanceada": 0.5119047619047619
+    },
+    "Sprint1": {
+      "n": 8,
+      "positivos": 7,
+      "negativos": 1,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "acuracia": 1.0,
+      "precisao": 1.0,
+      "recall": 1.0,
+      "especificidade": 1.0,
+      "f1": 1.0,
+      "acuracia_balanceada": 1.0
+    },
+    "Sprint1_video": {
+      "n": 10,
+      "positivos": 0,
+      "negativos": 10,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10,
+      "acuracia": 1.0,
+      "precisao": NaN,
+      "recall": NaN,
+      "especificidade": 1.0,
+      "f1": 0.0,
+      "acuracia_balanceada": NaN
+    }
+  },
+  "por_rotulo": {
+    "ANIMAL_NA_PISTA": {
+      "n": 1,
+      "notificadas": 1,
+      "tipo_correto": 1,
+      "tipo_correto_ou_secundario": 1
+    },
+    "DANO_PAVIMENTO": {
+      "n": 96,
+      "notificadas": 94,
+      "tipo_correto": 60,
+      "tipo_correto_ou_secundario": 72
+    },
+    "INCENDIO": {
+      "n": 21,
+      "notificadas": 21,
+      "tipo_correto": 21,
+      "tipo_correto_ou_secundario": 21
+    },
+    "OBRA_SINALIZACAO": {
+      "n": 1,
+      "notificadas": 1,
+      "tipo_correto": 1,
+      "tipo_correto_ou_secundario": 1
+    },
+    "POSSIVEL_ACIDENTE": {
+      "n": 113,
+      "notificadas": 92,
+      "tipo_correto": 74,
+      "tipo_correto_ou_secundario": 91
+    },
+    "SEM_OCORRENCIA": {
+      "n": 106,
+      "notificadas": 73,
+      "tipo_correto": 33,
+      "tipo_correto_ou_secundario": 33
+    }
+  },
+  "latencia_ms": {
+    "mediana": 326.79999999999995,
+    "p95": 463.27,
+    "media": 334.96183431952664
+  },
+  "robustez": {
+    "n": 120,
+    "original": {
+      "n": 120,
+      "positivos": 83,
+      "negativos": 37,
+      "tp": 74,
+      "fp": 25,
+      "fn": 9,
+      "tn": 12,
+      "acuracia": 0.7166666666666667,
+      "precisao": 0.7474747474747475,
+      "recall": 0.891566265060241,
+      "especificidade": 0.32432432432432434,
+      "f1": 0.8131868131868132,
+      "acuracia_balanceada": 0.6079452946922826
+    },
+    "noite": {
+      "n": 120,
+      "positivos": 83,
+      "negativos": 37,
+      "tp": 57,
+      "fp": 19,
+      "fn": 26,
+      "tn": 18,
+      "acuracia": 0.625,
+      "precisao": 0.75,
+      "recall": 0.6867469879518072,
+      "especificidade": 0.4864864864864865,
+      "f1": 0.7169811320754716,
+      "acuracia_balanceada": 0.5866167372191469,
+      "realce_clahe_aplicado": 120
+    },
+    "neblina": {
+      "n": 120,
+      "positivos": 83,
+      "negativos": 37,
+      "tp": 72,
+      "fp": 26,
+      "fn": 11,
+      "tn": 11,
+      "acuracia": 0.6916666666666667,
+      "precisao": 0.7346938775510204,
+      "recall": 0.8674698795180723,
+      "especificidade": 0.2972972972972973,
+      "f1": 0.7955801104972376,
+      "acuracia_balanceada": 0.5823835884076848,
+      "realce_clahe_aplicado": 114
+    },
+    "desfoque": {
+      "n": 120,
+      "positivos": 83,
+      "negativos": 37,
+      "tp": 73,
+      "fp": 25,
+      "fn": 10,
+      "tn": 12,
+      "acuracia": 0.7083333333333334,
+      "precisao": 0.7448979591836735,
+      "recall": 0.8795180722891566,
+      "especificidade": 0.32432432432432434,
+      "f1": 0.8066298342541436,
+      "acuracia_balanceada": 0.6019211983067405,
+      "realce_clahe_aplicado": 38
+    }
+  }
+}

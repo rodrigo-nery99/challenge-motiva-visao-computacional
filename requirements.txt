@@ -1,0 +1,25 @@
+# Modelos (YOLO11, YOLOE, ByteTrack) e pesos baixados do GitHub da Ultralytics
+ultralytics>=8.3.0
+torch
+torchvision
+lap                                            # associação do ByteTrack (regra de veículo parado)
+git+https://github.com/ultralytics/CLIP.git    # tokenizador do CLIP (classificador de cena)
+
+# Visão / dados
+opencv-python-headless
+numpy
+pillow
+pyyaml
+matplotlib
+
+# API
+fastapi>=0.110
+uvicorn
+python-multipart
+
+# Testes
+pytest
+httpx
+
+# Opcional: verificador Grounding DINO (Hugging Face) — só se habilitar `verificador` no config.yaml
+# transformers

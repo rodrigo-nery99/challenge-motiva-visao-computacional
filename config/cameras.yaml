@@ -1,0 +1,28 @@
+# Cadastro de câmeras CFTV (na operação real viria do inventário da concessionária).
+# roi_pista: polígono da faixa de rolamento + acostamento em coordenadas NORMALIZADAS (x, y de 0 a 1),
+#            independente da resolução. Usado em PEDESTRE_NA_VIA, ANIMAL_NA_PISTA e VEICULO_PARADO.
+# Imagens com camera_id fora desta lista são tratadas como upload avulso (app de campo / manual):
+# sem km, sem ROI e sem deduplicação.
+
+cameras:
+  CAM-042:
+    rodovia: SP-XXX
+    km: 123.4
+    sentido: SUL
+    descricao: Pórtico km 123, pista sul
+    roi_pista: [[0.00, 0.40], [1.00, 0.40], [1.00, 1.00], [0.00, 1.00]]
+
+  CAM-117:
+    rodovia: SP-XXX
+    km: 87.0
+    sentido: NORTE
+    descricao: Praça de pedágio km 87
+    roi_pista: [[0.10, 0.35], [0.90, 0.35], [1.00, 1.00], [0.00, 1.00]]
+
+  CAM-DEMO-CRUZAMENTO:          # vídeo de demonstração da Sprint 1 (Montreal, Wikimedia Commons)
+    rodovia: DEMO
+    km: null
+    sentido: null
+    descricao: Cruzamento urbano (vídeo da Sprint 1)
+    roi_pista: [[0.00, 0.55], [1.00, 0.55], [1.00, 1.00], [0.00, 1.00]]
+    limiar_parado_s: 60

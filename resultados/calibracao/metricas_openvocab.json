@@ -1,0 +1,151 @@
+{
+  "conjunto": "calibracao",
+  "n": 367,
+  "limiar_global": 0.55,
+  "modelos": {
+    "detector": "YOLO11s",
+    "open_vocab": "YOLOE-11s",
+    "classificador_cena": "CLIP-ViT-B32-DataComp",
+    "verificador": null
+  },
+  "variantes": {
+    "PoC Sprint 1 (YOLO11 + regras)": {
+      "n": 367,
+      "positivos": 315,
+      "negativos": 52,
+      "tp": 163,
+      "fp": 36,
+      "fn": 152,
+      "tn": 16,
+      "acuracia": 0.4877384196185286,
+      "precisao": 0.8190954773869347,
+      "recall": 0.5174603174603175,
+      "especificidade": 0.3076923076923077,
+      "f1": 0.6342412451361867,
+      "acuracia_balanceada": 0.4125763125763126
+    },
+    "Só detector (regras novas)": {
+      "n": 367,
+      "positivos": 315,
+      "negativos": 52,
+      "tp": 17,
+      "fp": 9,
+      "fn": 298,
+      "tn": 43,
+      "acuracia": 0.16348773841961853,
+      "precisao": 0.6538461538461539,
+      "recall": 0.05396825396825397,
+      "especificidade": 0.8269230769230769,
+      "f1": 0.09970674486803519,
+      "acuracia_balanceada": 0.44044566544566544
+    },
+    "Só cena (CLIP)": {
+      "n": 367,
+      "positivos": 315,
+      "negativos": 52,
+      "tp": 303,
+      "fp": 36,
+      "fn": 12,
+      "tn": 16,
+      "acuracia": 0.8692098092643051,
+      "precisao": 0.8938053097345132,
+      "recall": 0.9619047619047619,
+      "especificidade": 0.3076923076923077,
+      "f1": 0.926605504587156,
+      "acuracia_balanceada": 0.6347985347985348
+    },
+    "Fusão (protótipo)": {
+      "n": 367,
+      "positivos": 315,
+      "negativos": 52,
+      "tp": 285,
+      "fp": 31,
+      "fn": 30,
+      "tn": 21,
+      "acuracia": 0.8337874659400545,
+      "precisao": 0.9018987341772152,
+      "recall": 0.9047619047619048,
+      "especificidade": 0.40384615384615385,
+      "f1": 0.9033280507131538,
+      "acuracia_balanceada": 0.6543040293040293
+    }
+  },
+  "geral": {
+    "n": 367,
+    "positivos": 315,
+    "negativos": 52,
+    "tp": 285,
+    "fp": 31,
+    "fn": 30,
+    "tn": 21,
+    "acuracia": 0.8337874659400545,
+    "precisao": 0.9018987341772152,
+    "recall": 0.9047619047619048,
+    "especificidade": 0.40384615384615385,
+    "f1": 0.9033280507131538,
+    "acuracia_balanceada": 0.6543040293040293
+  },
+  "por_fonte": {
+    "CCTV_Accident": {
+      "n": 98,
+      "positivos": 46,
+      "negativos": 52,
+      "tp": 40,
+      "fp": 31,
+      "fn": 6,
+      "tn": 21,
+      "acuracia": 0.6224489795918368,
+      "precisao": 0.5633802816901409,
+      "recall": 0.8695652173913043,
+      "especificidade": 0.40384615384615385,
+      "f1": 0.6837606837606838,
+      "acuracia_balanceada": 0.6367056856187291
+    },
+    "RAD": {
+      "n": 269,
+      "positivos": 269,
+      "negativos": 0,
+      "tp": 245,
+      "fp": 0,
+      "fn": 24,
+      "tn": 0,
+      "acuracia": 0.9107806691449815,
+      "precisao": 1.0,
+      "recall": 0.9107806691449815,
+      "especificidade": NaN,
+      "f1": 0.9533073929961089,
+      "acuracia_balanceada": NaN
+    }
+  },
+  "por_rotulo": {
+    "DANO_PAVIMENTO": {
+      "n": 103,
+      "notificadas": 101,
+      "tipo_correto": 64,
+      "tipo_correto_ou_secundario": 71
+    },
+    "INCENDIO": {
+      "n": 47,
+      "notificadas": 46,
+      "tipo_correto": 46,
+      "tipo_correto_ou_secundario": 46
+    },
+    "POSSIVEL_ACIDENTE": {
+      "n": 165,
+      "notificadas": 138,
+      "tipo_correto": 111,
+      "tipo_correto_ou_secundario": 129
+    },
+    "SEM_OCORRENCIA": {
+      "n": 52,
+      "notificadas": 31,
+      "tipo_correto": 21,
+      "tipo_correto_ou_secundario": 21
+    }
+  },
+  "latencia_ms": {
+    "mediana": 696.0,
+    "p95": 927.0,
+    "media": 702.1253405994551
+  }
+}

@@ -1,0 +1,52 @@
+# Configuração do serviço de visão (Sprint 2). Caminhos relativos são resolvidos a partir da raiz do projeto.
+versao_sistema: "0.2.0"
+
+arquivos:
+  ocorrencias: config/ocorrencias.yaml
+  cameras: config/cameras.yaml
+  pesos: pesos                         # os pesos são baixados aqui na primeira execução (GitHub da Ultralytics)
+  banco: armazenamento/visao.db        # SQLite: eventos, análises, validações do operador
+  evidencias: armazenamento/evidencias # "object storage" local (S3/MinIO na arquitetura)
+
+pre_processamento:
+  max_lado: 1280          # reduz imagens grandes antes de tudo
+  brilho_min: 70          # luminância média abaixo disso → realce CLAHE (cena noturna)
+  contraste_min: 30       # desvio-padrão da luminância abaixo disso → realce CLAHE (neblina)
+  nitidez_min: 40         # variância do Laplaciano abaixo disso → marca "imagem borrada"
+
+detector:                 # detector principal: roda sempre (no edge)
+  habilitado: true
+  nome: YOLO11s
+  pesos: yolo11s.pt
+  conf: 0.25
+  imgsz: 640
+
+detector_open_vocab:      # classes por texto (cone, fogo...). Desligado por padrão: ver relatório, seção 4.3
+  habilitado: false
+  nome: YOLOE-11s
+  pesos: yoloe-11s-seg.pt
+  conf: 0.25
+  vocabulario: [car, truck, bus, motorcycle, person, crashed car, overturned vehicle, damaged truck,
+                fire, smoke, ambulance, fire truck, police car, tow truck, traffic cone, road barrier,
+                pothole, debris on road, cow, horse, dog]
+
+classificador_cena:       # "classificador de evento" da arquitetura: CLIP zero-shot
+  habilitado: true
+  nome: CLIP-ViT-B32-DataComp
+  pesos: clip_b32_datacomp.ts
+  escala_logit: 100
+
+verificador:              # segunda opinião sob demanda (nuvem/GPU), só na zona cinzenta. Requer Hugging Face.
+  habilitado: false
+  nome: GroundingDINO-T
+  model_id: IDEA-Research/grounding-dino-tiny
+  conf: 0.35
+
+pos_processamento:
+  janela_dedup_s: 300           # mesma câmera + mesmo tipo dentro da janela = 1 alerta só (CFTV)
+  janela_pos_descarte_s: 120    # depois que o operador descarta, segura alertas iguais por este tempo
+  salvar_original: true         # original fica em área restrita; o operador vê a versão anonimizada
+  anonimizar: true              # LGPD: borra rostos, cabeças e placas na imagem de evidência
+
+integracao:
+  webhook_url: null             # ex.: http://modulo-llm:9000/eventos (recebe o evento + payload para o LLM)

@@ -1,0 +1,152 @@
+{
+  "event_id": "evt_20261127T154240Z_CAM-042_e36d1b",
+  "status": "PENDENTE_VALIDACAO",
+  "notificar_operador": true,
+  "tipo_sugerido": "INCENDIO",
+  "tipos_secundarios": [],
+  "severidade": "CRITICA",
+  "prioridade": 1,
+  "confianca": 0.999,
+  "score_ocorrencia": 1.0,
+  "descricao_tipo": "Fogo ou fumaça em veículo, na pista ou na faixa de domínio",
+  "recursos_sugeridos": [
+    "Bombeiros",
+    "SAMU",
+    "Inspeção de tráfego"
+  ],
+  "motivos": [
+    "classificador de cena: 100% para 'INCENDIO'",
+    "cena normal: 0%",
+    "score de ocorrência 1.00 (limiar 0.55) → NOTIFICAR operador"
+  ],
+  "origem": {
+    "camera_id": "CAM-042",
+    "km": 123.4,
+    "sentido": "SUL",
+    "rodovia": "SP-XXX",
+    "fonte": "CFTV",
+    "arquivo": "incendio_veiculo.jpg"
+  },
+  "timestamp": "2026-11-27T15:42:40+00:00",
+  "deteccoes": [
+    {
+      "classe": "car",
+      "confianca": 0.851,
+      "bbox_xyxy": [
+        77.8,
+        316.6,
+        848.7,
+        869.3
+      ],
+      "modelo": "YOLO11s",
+      "track_id": null,
+      "na_roi": true,
+      "usada_em": null,
+      "ignorada": null
+    },
+    {
+      "classe": "truck",
+      "confianca": 0.391,
+      "bbox_xyxy": [
+        77.8,
+        310.2,
+        850.5,
+        872.2
+      ],
+      "modelo": "YOLO11s",
+      "track_id": null,
+      "na_roi": true,
+      "usada_em": null,
+      "ignorada": null
+    },
+    {
+      "classe": "truck",
+      "confianca": 0.259,
+      "bbox_xyxy": [
+        825.1,
+        360.9,
+        1135.9,
+        777.5
+      ],
+      "modelo": "YOLO11s",
+      "track_id": null,
+      "na_roi": true,
+      "usada_em": null,
+      "ignorada": null
+    }
+  ],
+  "cena": {
+    "modelo": "CLIP-ViT-B32-DataComp",
+    "probabilidades": {
+      "SEM_OCORRENCIA": 0.0,
+      "INCENDIO": 0.9986,
+      "POSSIVEL_ACIDENTE": 0.0012,
+      "ANIMAL_NA_PISTA": 0.0,
+      "PEDESTRE_NA_VIA": 0.0,
+      "OBSTACULO_NA_PISTA": 0.0,
+      "OCORRENCIA_EM_ATENDIMENTO": 0.0002,
+      "DANO_PAVIMENTO": 0.0,
+      "OBRA_SINALIZACAO": 0.0
+    },
+    "top": [
+      {
+        "tipo": "INCENDIO",
+        "prob": 0.9986
+      },
+      {
+        "tipo": "POSSIVEL_ACIDENTE",
+        "prob": 0.0012
+      },
+      {
+        "tipo": "OCORRENCIA_EM_ATENDIMENTO",
+        "prob": 0.0002
+      }
+    ]
+  },
+  "qualidade_imagem": {
+    "brilho": 102.1,
+    "contraste": 52.2,
+    "nitidez": 1451.2,
+    "alertas": [],
+    "largura": 1280,
+    "altura": 945,
+    "realce_aplicado": false,
+    "anonimizacao": {
+      "rostos": 0,
+      "cabecas": 0,
+      "placas": 2
+    }
+  },
+  "evidencias": {
+    "imagem_anotada": "/v1/eventos/evt_20261127T154240Z_CAM-042_e36d1b/evidencia",
+    "arquivo_original": "armazenamento/evidencias/evt_20261127T154240Z_CAM-042_e36d1b/original.jpg"
+  },
+  "modelo": {
+    "detector": "YOLO11s",
+    "open_vocab": null,
+    "classificador_cena": "CLIP-ViT-B32-DataComp",
+    "verificador": null,
+    "versao_regras": "2026.11-s2",
+    "versao_sistema": "0.2.0"
+  },
+  "latencia_ms": {
+    "pre_processamento": 25.8,
+    "deteccao": 351.7,
+    "classificacao_cena": 160.2,
+    "regras": 0.3,
+    "pos_processamento": 581.4,
+    "total": 1119.3
+  },
+  "agrupamento": {
+    "deteccoes_agrupadas": 1,
+    "ultima_deteccao": "2026-11-27T15:42:40+00:00"
+  },
+  "validacao": {
+    "operador_id": null,
+    "decisao": null,
+    "corrigido_para": null,
+    "observacao": null,
+    "timestamp": null
+  },
+  "texto_alerta": "Atenção: possível incêndio em km 123,4, sentido sul, SP-XXX. Severidade crítica, confiança 100%. Aguardando validação do operador."
+}

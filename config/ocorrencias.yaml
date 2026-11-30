@@ -1,0 +1,187 @@
+# Taxonomia de ocorrências do módulo de visão (Sprint 2)
+# ------------------------------------------------------------------
+# Consolida as três entregas da Sprint 1:
+#   - datasets (01_Datasets): campo `datasets`, de onde virão os dados de fine-tuning de cada tipo;
+#   - fluxo/arquitetura (02_Arquitetura): regras + classificador de evento + severidade + Human-in-the-Loop;
+#   - PoC (03_POC): classes e regras heurísticas, agora com limiares, ROI e supressão de falsos positivos.
+#
+# Como a decisão é tomada (detalhes em visao_motiva/regras.py):
+#   1. Classificador de cena (CLIP zero-shot) dá uma probabilidade para cada tipo e para SEM_OCORRENCIA.
+#   2. Detector (YOLO11) confirma objetos: animal, pessoa dentro da ROI da pista, etc.
+#   3. Fusão por "OU probabilístico":  s(tipo) = 1 - (1 - peso_cena * p_cena) * (1 - peso_deteccao * conf_det)
+#   4. Notifica o operador se o score de ocorrência >= decisao.limiar_global
+#      ou se algum tipo passar do seu `limiar_notificacao` próprio (ex.: incêndio, mais sensível).
+#   5. Tipos com `requer_deteccao: true` só contam se o detector confirmar o objeto.
+#
+# Os prompts ficam em inglês porque o CLIP foi treinado com legendas em inglês.
+
+versao: "2026.11-s2"
+
+severidades:          # prioridade na fila do CCO (1 = mais urgente)
+  CRITICA: 1
+  ALTA: 2
+  MEDIA: 3
+  BAIXA: 4
+
+decisao:
+  limiar_global: 0.55        # calibrado SÓ no conjunto de calibração: maior acurácia balanceada com recall >= 0,90
+  zona_cinzenta: 0.40        # entre este valor e o limiar_global chama o verificador (se habilitado)
+  limiar_secundario: 0.20    # tipos com score acima disso aparecem como secundários
+  peso_cena: 1.0
+  peso_deteccao: 0.9
+  peso_sem_confirmacao: 0.5  # fração da prob. de cena de um tipo `requer_deteccao` não confirmado que ainda conta como anomalia
+
+# Cena normal (não é ocorrência). Quanto mais variado, menos falso alarme.
+cena_normal:
+  prompts:
+    - a photo of normal traffic on a highway
+    - a photo of cars driving normally on a road
+    - a CCTV image of a street with normal traffic
+    - a photo of an empty road
+    - a photo of a road intersection with cars waiting at a traffic light
+    - a photo of an asphalt road with lane markings
+    - a photo of an old asphalt road with small cracks     # trinca = manutenção programada, não é alerta do CCO
+    - a photo of cars parked on a street
+    - a photo of a pedestrian walking on a sidewalk
+
+ocorrencias:
+
+  INCENDIO:
+    severidade: CRITICA
+    descricao: Fogo ou fumaça em veículo, na pista ou na faixa de domínio
+    texto_voz: possível incêndio
+    recursos_sugeridos: [Bombeiros, SAMU, Inspeção de tráfego]
+    limiar_notificacao: 0.30          # mais sensível que o global: perder um incêndio custa mais que um falso alarme
+    cena:
+      prompts:
+        - a photo of a car on fire
+        - a photo of a burning vehicle
+        - a photo of fire and smoke on a road
+        - a photo of thick smoke near a highway
+    deteccao:                          # só existe em detector open-vocabulary ou após fine-tuning (D-Fire)
+      classes: [fire, smoke]
+      conf_min: 0.30
+    datasets: ["D-Fire (#13)", "RAD - Vehicles_Fire"]
+
+  POSSIVEL_ACIDENTE:
+    severidade: ALTA
+    descricao: Colisão, capotamento ou veículo avariado na pista
+    texto_voz: possível acidente
+    recursos_sugeridos: [Inspeção de tráfego, Guincho, SAMU]
+    cena:
+      prompts:
+        - a photo of a car accident
+        - a photo of a car crash on the road
+        - a photo of a crashed car
+        - a photo of a damaged car after a collision
+        - a CCTV image of a traffic accident
+        - a photo of an overturned vehicle
+        - a photo of a motorcycle accident
+    deteccao:
+      classes: [crashed car, overturned vehicle, damaged truck]
+      conf_min: 0.40
+    datasets: ["TAD (#1)", "AI City Track 4 (#2)", "CADP (#3)", "CCTV Accident (#12)", "DoTA (#5)", "CCD (#7)"]
+
+  ANIMAL_NA_PISTA:
+    severidade: ALTA
+    descricao: Animal de grande ou médio porte na pista ou no acostamento
+    texto_voz: animal na pista
+    recursos_sugeridos: [Inspeção de tráfego, Apreensão de animais]
+    requer_deteccao: true             # a cena sozinha confunde motos/pessoas com animais (calibração)
+    cena:
+      prompts:
+        - a photo of an animal on the road
+        - a photo of a cow on the highway
+        - a photo of a horse on the road
+        - a photo of a dog crossing the road
+    deteccao:
+      classes: [cow, horse, sheep, dog, cat, bear, elephant, zebra, giraffe]
+      conf_min: 0.45
+      suprimir_dentro_de: [car, truck, bus]   # Sprint 1: "dog"/"bird" inventados dentro do carro em chamas
+    datasets: ["COCO (pré-treino)", "SegmentMeIfYouCan (#17)", "Roboflow Universe (#24)"]
+
+  PEDESTRE_NA_VIA:
+    severidade: ALTA
+    descricao: Pessoa caminhando ou parada na faixa de rolamento
+    texto_voz: pedestre na pista
+    recursos_sugeridos: [Inspeção de tráfego, Polícia Rodoviária]
+    requer_deteccao: true
+    cena:
+      prompts:
+        - a photo of a pedestrian walking on a highway
+        - a photo of a person standing in the middle of a highway
+    deteccao:
+      classes: [person]
+      conf_min: 0.50
+      requer_roi: true                 # sem ROI da pista não dá para saber se a pessoa está NA via (Sprint 1 gerava falso alarme)
+    datasets: ["BDD100K (#18)", "DAD (#8)", "CADP (#3)"]
+
+  OBSTACULO_NA_PISTA:
+    severidade: ALTA
+    descricao: Objeto, carga ou detrito caído na pista
+    texto_voz: obstáculo na pista
+    recursos_sugeridos: [Inspeção de tráfego, Conservação]
+    cena:
+      prompts:
+        - a photo of debris on the road
+        - a photo of an object fallen on the highway
+        - a photo of a tire lying on the road
+        - a photo of cargo spilled on the road
+    deteccao:
+      classes: [debris on road]
+      conf_min: 0.40
+    datasets: ["Lost and Found (#16)", "SegmentMeIfYouCan (#17)"]
+
+  OCORRENCIA_EM_ATENDIMENTO:
+    severidade: MEDIA
+    descricao: Viaturas de emergência, guincho ou equipe de resgate na pista
+    texto_voz: ocorrência em atendimento
+    recursos_sugeridos: [Acompanhamento pelo CCO]
+    cena:
+      prompts:
+        - a photo of firefighters working at an accident scene
+        - a photo of an ambulance and rescue team on the road
+        - a photo of police cars at an accident scene
+        - a photo of a tow truck removing a damaged car
+    deteccao:
+      classes: [ambulance, fire truck, police car, tow truck]
+      conf_min: 0.40
+    datasets: ["MM-AU (#6)", "Roboflow Universe (#24)"]
+
+  DANO_PAVIMENTO:
+    severidade: MEDIA
+    descricao: Buraco ou deformação no pavimento com risco ao usuário
+    texto_voz: buraco na pista
+    recursos_sugeridos: [Conservação]
+    cena:
+      prompts:
+        - a photo of a pothole in the road
+        - a photo of a road with large potholes
+        - a photo of broken asphalt with holes
+    deteccao:
+      classes: [pothole]
+      conf_min: 0.35
+    datasets: ["RDD2022 (#14)", "Cracks and Potholes RS-386/DNIT"]
+
+  OBRA_SINALIZACAO:
+    severidade: BAIXA
+    descricao: Cones, barreiras ou obra na pista (conferir se está programada)
+    texto_voz: sinalização ou obra na pista
+    recursos_sugeridos: [Conferir agenda de obras]
+    cena:
+      prompts:
+        - a photo of traffic cones on the road
+        - a photo of road works with barriers
+        - a photo of road construction with workers
+    deteccao:
+      classes: [traffic cone, road barrier]
+      conf_min: 0.40
+    datasets: ["ROADWork (#15)", "Roboflow Universe (#24)"]
+
+  VEICULO_PARADO:                       # só em vídeo (rastreamento); ver visao_motiva/rastreamento.py
+    severidade: ALTA
+    descricao: Veículo parado na faixa de rolamento ou no acostamento além do tempo limite
+    texto_voz: veículo parado
+    recursos_sugeridos: [Inspeção de tráfego, Guincho]
+    somente_video: true
+    datasets: ["AI City Track 4 (#2)", "UA-DETRAC (#19)"]

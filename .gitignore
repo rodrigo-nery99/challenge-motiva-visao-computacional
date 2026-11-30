@@ -1,0 +1,6 @@
+pesos/
+armazenamento/
+dados/externos/
+__pycache__/
+*.pyc
+.pytest_cache/

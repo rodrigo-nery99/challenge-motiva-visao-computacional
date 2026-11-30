@@ -1,0 +1,35 @@
+{
+  "tarefa": "descrever_ocorrencia_e_rascunhar_registro",
+  "instrucoes": "Você recebe um evento candidato do sistema de visão de uma concessionária de rodovias. 1) Descreva em até 2 frases o que provavelmente aconteceu, sem afirmar o que não está nas evidências. 2) Classifique no padrão de ocorrências da concessionária. 3) Sugira recursos. 4) Gere um RASCUNHO de registro marcado como 'pendente de validação do operador'.",
+  "evento": {
+    "event_id": "evt_20261127T154240Z_CAM-042_e36d1b",
+    "tipo_sugerido": "INCENDIO",
+    "tipos_secundarios": [],
+    "severidade": "CRITICA",
+    "confianca": 0.999,
+    "origem": {
+      "camera_id": "CAM-042",
+      "km": 123.4,
+      "sentido": "SUL",
+      "rodovia": "SP-XXX",
+      "fonte": "CFTV",
+      "arquivo": "incendio_veiculo.jpg"
+    },
+    "timestamp": "2026-11-27T15:42:40+00:00",
+    "motivos": [
+      "classificador de cena: 100% para 'INCENDIO'",
+      "cena normal: 0%",
+      "score de ocorrência 1.00 (limiar 0.55) → NOTIFICAR operador"
+    ],
+    "recursos_sugeridos": [
+      "Bombeiros",
+      "SAMU",
+      "Inspeção de tráfego"
+    ],
+    "objetos": [
+      "car",
+      "truck"
+    ]
+  },
+  "imagem_url": "/v1/eventos/evt_20261127T154240Z_CAM-042_e36d1b/evidencia"
+}
